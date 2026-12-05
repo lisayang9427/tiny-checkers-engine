@@ -59,7 +59,7 @@ def ev(b):
   else:v=-(295+cen*3)
   s+=v
  return s
-TT={};ND=[0];BUD=[26000]
+TT={};ND=[0];BUD=[16000]
 class TO(Exception):pass
 def search(b,bl,dep,a,be,ncp,ply):
  ND[0]+=1
@@ -97,6 +97,7 @@ def choose(pos,legal):
  if not cand:return legal[0]
  if len(cand)==1:return cand[0]
  ND[0]=0;best=cand[0];bv=-10**9
+ npieces=sum(1 for x in b if x);BUD[0]=45000 if npieces<=10 else 26000 if npieces<=14 else 16000
  dep=1
  try:
   while dep<=16:
