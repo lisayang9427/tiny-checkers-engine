@@ -83,10 +83,10 @@ def choose(pos,legal):
    if abs((t>>2)-(prev>>2))==2:caps|=1<<ST[prev*4+[JP[prev*4+d] for d in range(4)].index(t)]
    prev=t
   want[(q[0],q[-1],caps)]=s
- np_=(B|W).bit_count();BUD[0]=[40000,26000,16000][(np_>10)+(np_>14)]
- TT.clear();best=mv[0];depth=1
+ np_=(B|W).bit_count();BUD[0]=[20000,14000,9000][(np_>10)+(np_>14)]
+ TT.clear();best=mv[0];depth=1;ND[0]=0
  while depth<14:
-  AB[0]=0;ND[0]=0;alpha=-10**9;bb=best;bs=-10**9
+  AB[0]=0;alpha=-10**9;bb=best;bs=-10**9
   for m in mv:
    nB,nW,nK=apply(B,W,K,side,m)
    sc=-neg(nB,nW,nK,side^1,0 if (m>>10)&0xFFFFFFFF else quiet+1,depth-1,-10**9,-alpha)
